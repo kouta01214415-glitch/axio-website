@@ -1,0 +1,4365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXIO | AI Automation</title>
+  <meta name="description" content="AXIO - AIオートメーションとWebサイト制作で、あなたのビジネスを次のステージへ。ワークフロー自動化・Web制作・保守運用をワンストップで提供。">
+  <meta property="og:title" content="AXIO | AI Automation">
+  <meta property="og:description" content="AIオートメーションとWebサイト制作で、あなたのビジネスを次のステージへ。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==================== CSS変数 ==================== */
+    :root {
+      --primary: #0A0A0A;
+      --secondary: #111111;
+      --accent: #097969;
+      --accent-light: #0a8f7a;
+      --cyan: #65C6B7;
+      --white: #FFFFFF;
+      --dark-bg: #050508;
+      --dark-surface: #0d0d12;
+      --dark-card: rgba(255, 255, 255, 0.04);
+      --dark-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f0f0f5;
+      --text-secondary: #8a8a9a;
+      --text-muted: #5a5a6a;
+      --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-width: 1200px;
+      --transition: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==================== リセット ==================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background: var(--dark-bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul { list-style: none; }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ==================== アニメーション無効化対応 ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==================== 共通 ==================== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ==================== スクロールアニメーション ==================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-80px);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+
+    .slide-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(80px);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+
+    .slide-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .zoom-in {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+
+    .zoom-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ==================== 斜めセクション区切り ==================== */
+    .angled-section {
+      position: relative;
+    }
+
+    .angled-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: inherit;
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      z-index: 1;
+    }
+
+    .angled-section-reverse::before {
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+
+    /* グロー区切り線 */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--cyan), transparent);
+      opacity: 0.3;
+      margin: 0;
+    }
+
+    /* ==================== ヘッダー ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0 24px;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(5, 5, 8, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    nav a {
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
+      letter-spacing: 0.01em;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(9, 121, 105, 0.4);
+    }
+
+    /* ハンバーガーメニュー */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* ==================== Heroセクション ==================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--dark-bg);
+    }
+
+    /* テック感のあるグリッド背景 */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(9, 121, 105, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(9, 121, 105, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+    }
+
+    /* パーティクルキャンバス */
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* フローティンググローオーブ */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      animation: float 8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .glow-orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: -15%;
+      right: -10%;
+      animation-delay: 0s;
+    }
+
+    .glow-orb-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--cyan) 0%, transparent 70%);
+      bottom: -10%;
+      left: -10%;
+      animation-delay: -4s;
+    }
+
+    .glow-orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #097969 0%, transparent 70%);
+      top: 40%;
+      left: 15%;
+      opacity: 0.15;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(20px, -30px) scale(1.05); }
+      66% { transform: translate(-15px, 15px) scale(0.95); }
+    }
+
+    /* Hero 2カラムレイアウト */
+    .hero-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+      min-height: 100vh;
+    }
+
+    .hero-text {
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 121, 105, 0.12);
+      border: 1px solid rgba(9, 121, 105, 0.25);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 28px;
+      color: var(--text-primary);
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 50%, #8dd8c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin: 0 0 40px 0;
+      line-height: 1.85;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.5s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(9, 121, 105, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1.5px solid var(--dark-border);
+      transition: all 0.3s var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(101, 198, 183, 0.15);
+    }
+
+    /* Hero右側 ビジュアル */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-video-container {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(9, 121, 105, 0.15);
+      border: 1px solid var(--dark-border);
+    }
+
+    /* グロー装飾 */
+    .hero-video-container::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.4), transparent 40%, transparent 60%, rgba(101, 198, 183, 0.3));
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .hero-video-container video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    /* 動画がまだない場合のプレースホルダー */
+    .hero-video-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--dark-surface) 0%, #0a1a16 50%, var(--dark-surface) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* プレースホルダーのアニメーション背景 */
+    .hero-video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(9, 121, 105, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(101, 198, 183, 0.1) 0%, transparent 50%);
+      animation: placeholderPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes placeholderPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* プレースホルダーのグリッド線 */
+    .hero-video-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(9, 121, 105, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(9, 121, 105, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+
+    .hero-video-placeholder .placeholder-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--cyan);
+      opacity: 0.6;
+    }
+
+    .hero-video-placeholder .placeholder-text {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* スクロールインジケーター */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-family: var(--font-heading);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scroll-down 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-down {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ==================== Aboutセクション ==================== */
+    #about {
+      padding: 140px 0;
+      background: var(--dark-bg);
+      position: relative;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 24px;
+      background: var(--dark-surface);
+    }
+
+    /* 画像のグロー装飾 */
+    .about-image-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 60%;
+      height: 60%;
+      border: 2px solid rgba(9, 121, 105, 0.25);
+      border-radius: 24px;
+      z-index: -1;
+    }
+
+    .about-image-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.3), transparent 50%, rgba(101, 198, 183, 0.2));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .about-image-wrapper:hover::before {
+      opacity: 1;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-text .section-subtitle {
+      margin-bottom: 32px;
+    }
+
+    .about-description {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: end;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==================== Stats Bento Grid セクション ==================== */
+    #stats {
+      padding: 140px 0;
+      background: var(--dark-surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .stats-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--transition), box-shadow 0.4s var(--transition), border-color 0.4s ease;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(9, 121, 105, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(9, 121, 105, 0.12);
+      border-color: rgba(9, 121, 105, 0.3);
+    }
+
+    /* Bento カードサイズ */
+    .bento-large {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .bento-card .counter {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .bento-large .counter {
+      font-size: clamp(4rem, 8vw, 6rem);
+      margin-bottom: 16px;
+    }
+
+    .bento-card .bento-label {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .bento-large .bento-label {
+      font-size: 1.1rem;
+    }
+
+    .bento-card .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.2), rgba(101, 198, 183, 0.05));
+      color: var(--cyan);
+    }
+
+    .bento-large .bento-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+    }
+
+    /* ==================== 「めんどくさい」マーキーセクション ==================== */
+    .pain-marquee-section {
+      padding: 80px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pain-marquee-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .pain-marquee-header h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .pain-marquee-header h3 span {
+      color: var(--text-muted);
+    }
+
+    /* マーキー */
+    .marquee-wrapper {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    /* 左右フェードマスク */
+    .marquee-wrapper::before,
+    .marquee-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .marquee-wrapper::before {
+      left: 0;
+      background: linear-gradient(to right, var(--dark-bg), transparent);
+    }
+
+    .marquee-wrapper::after {
+      right: 0;
+      background: linear-gradient(to left, var(--dark-bg), transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      animation: marqueeScroll 40s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-row-reverse .marquee-track {
+      animation-direction: reverse;
+    }
+
+    .marquee-row {
+      margin-bottom: 16px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .pain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 100px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .pain-chip:hover {
+      border-color: rgba(234, 75, 113, 0.3);
+      color: var(--text-primary);
+    }
+
+    .pain-chip .pain-emoji {
+      font-size: 1.1rem;
+    }
+
+    /* 「全て自動化できます。」ステートメント */
+    .automation-statement {
+      text-align: center;
+      padding: 60px 24px 80px;
+      position: relative;
+    }
+
+    .automation-statement-text {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .automation-statement-text .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 50%, #8dd8c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .automation-statement-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      line-height: 1.8;
+    }
+
+    /* ==================== 料金比較セクション ==================== */
+    .pricing-comparison {
+      margin-top: 80px;
+    }
+
+    /* pricing-card 入場アニメーション（左右スライド） */
+    .pricing-card-other {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s var(--transition) 0.1s, transform 0.8s var(--transition) 0.1s;
+    }
+
+    .pricing-card-other.visible {
+      opacity: 0.7;
+      transform: translateX(0);
+    }
+
+    /* axio card は既存の scale(1.03) を維持しつつスライドイン */
+    .pricing-card-axio {
+      opacity: 0 !important;
+      transform: translateX(50px) scale(1.03) !important;
+      transition: opacity 0.8s var(--transition) 0.2s, transform 0.8s var(--transition) 0.2s !important;
+    }
+
+    .pricing-card-axio.visible {
+      opacity: 1 !important;
+      transform: translateX(0) scale(1.03) !important;
+    }
+
+    /* pricing feature stagger */
+    .pricing-feature {
+      opacity: 0;
+      transform: translateX(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .pricing-feature.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* AXIO card border shimmer */
+    @keyframes borderShimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .pricing-card-axio::before {
+      background: linear-gradient(135deg, var(--accent), var(--cyan), var(--accent));
+      background-size: 200% 200%;
+      animation: borderShimmer 4s ease infinite;
+    }
+
+    /* VS badge pulse */
+    @keyframes vsPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(9,121,105,0.4); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(9,121,105,0); }
+    }
+
+    .pricing-vs span {
+      animation: vsPulse 2.5s ease-in-out infinite;
+    }
+
+    .pricing-comparison-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0;
+      align-items: stretch;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 24px;
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card-other {
+      /* opacity はアニメーションで制御 */
+    }
+
+    .pricing-card-axio {
+      border-color: rgba(9, 121, 105, 0.4);
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.08), var(--dark-card));
+      position: relative;
+      z-index: 1;
+      /* transform はアニメーションで制御 */
+    }
+
+    .pricing-card-axio::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+
+    .pricing-card-label {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .pricing-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .pricing-price {
+      margin-bottom: 28px;
+    }
+
+    .pricing-price .price-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .pricing-price .price-amount {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .pricing-price .price-amount .price-unit {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card-axio .price-amount {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .pricing-card-axio .price-amount .price-unit {
+      -webkit-text-fill-color: var(--text-secondary);
+    }
+
+    .pricing-price .price-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .pricing-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-grow: 1;
+      margin-bottom: 32px;
+    }
+
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-feature .check {
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .pricing-feature .cross {
+      color: #ea4b71;
+      flex-shrink: 0;
+    }
+
+    .pricing-feature .neutral {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* VS区切り */
+    .pricing-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    .pricing-vs span {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--dark-bg);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--dark-border);
+    }
+
+    .pricing-cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .pricing-cta p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .pricing-guarantees {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .pricing-guarantee {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-guarantee .guarantee-icon {
+      color: var(--cyan);
+    }
+
+    /* ==================== Servicesセクション ==================== */
+    #services {
+      padding: 140px 0;
+      background: var(--dark-bg);
+      position: relative;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .services-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--dark-card);
+      border-radius: 20px;
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--transition), box-shadow 0.4s var(--transition);
+      border: 1px solid var(--dark-border);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(9, 121, 105, 0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(9, 121, 105, 0.12);
+    }
+
+    /* カードホバー時のトップライン */
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .service-card:hover::after {
+      opacity: 0.6;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      font-size: 1.5rem;
+    }
+
+    .service-icon-web {
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.2), rgba(9, 121, 105, 0.05));
+      color: var(--accent);
+    }
+
+    .service-icon-auto {
+      background: linear-gradient(135deg, rgba(101, 198, 183, 0.2), rgba(101, 198, 183, 0.05));
+      color: var(--cyan);
+    }
+
+    .service-icon-support {
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.15), rgba(101, 198, 183, 0.1));
+      color: #8dd8c8;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .service-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .service-feature::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* ==================== Workセクション（ビフォーアフター） ==================== */
+    #work {
+      padding: 140px 0;
+      background: var(--dark-surface);
+      position: relative;
+    }
+
+    .work-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .work-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .work-case {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .work-case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .work-case-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .work-case-info p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .work-case-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(9, 121, 105, 0.15);
+      color: var(--cyan);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* ビフォーアフタースライダー */
+    .ba-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: col-resize;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--dark-border);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .ba-slider img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      pointer-events: none;
+    }
+
+    .ba-before {
+      z-index: 1;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .ba-after {
+      z-index: 0;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--white);
+      z-index: 3;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .ba-handle::before,
+    .ba-handle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: var(--white);
+      border-radius: 50%;
+    }
+
+    .ba-handle::before { top: 12px; }
+    .ba-handle::after { bottom: 12px; }
+
+    .ba-handle-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: var(--white);
+      border-radius: 50%;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .ba-handle-circle svg {
+      color: var(--primary);
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 16px;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ba-label-before { left: 16px; }
+    .ba-label-after { right: 16px; }
+
+    /* 案件詳細 */
+    .work-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .work-detail {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--dark-card);
+      border-radius: 16px;
+      border: 1px solid var(--dark-border);
+    }
+
+    .work-detail-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-heading);
+    }
+
+    .work-detail-value {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ==================== ワークフロー自動化事例 ==================== */
+    .workflow-showcase {
+      margin-top: 100px;
+    }
+
+    .workflow-showcase-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .workflow-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--transition), box-shadow 0.4s var(--transition), border-color 0.4s ease;
+    }
+
+    .workflow-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(9, 121, 105, 0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .workflow-card:hover::before {
+      opacity: 1;
+    }
+
+    .workflow-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(9, 121, 105, 0.1);
+      border-color: rgba(9, 121, 105, 0.25);
+    }
+
+    .workflow-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .workflow-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.2), rgba(101, 198, 183, 0.05));
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .workflow-card-header h4 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .workflow-card-header .workflow-tag {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 600;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .workflow-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 0;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .workflow-flow::-webkit-scrollbar {
+      display: none;
+    }
+
+    .workflow-step {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .workflow-arrow {
+      color: var(--cyan);
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    .workflow-result {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.08), rgba(101, 198, 183, 0.04));
+      border-radius: 12px;
+      border: 1px solid rgba(9, 121, 105, 0.15);
+    }
+
+    .workflow-result-icon {
+      color: var(--cyan);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .workflow-result p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .workflow-result strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* ワークフロー成果ハイライト */
+    .workflow-impact {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.15), rgba(101, 198, 183, 0.05));
+      border-radius: 14px;
+      border: 1px solid rgba(9, 121, 105, 0.2);
+      margin-bottom: 16px;
+    }
+
+    .workflow-impact-number {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .workflow-impact-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* 「もっとたくさん」セクション */
+    .workflow-more {
+      margin-top: 64px;
+      text-align: center;
+    }
+
+    .workflow-more-card {
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.06), rgba(101, 198, 183, 0.03));
+      border: 1px dashed rgba(9, 121, 105, 0.3);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .workflow-more-number {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .workflow-more-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .workflow-more-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .workflow-more-examples {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .workflow-more-tag {
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* n8n認定スタットアイテム */
+    .n8n-stat-item .stat-number {
+      background: none;
+      -webkit-text-fill-color: unset;
+    }
+
+    /* ==================== CTAセクション ==================== */
+    #cta {
+      padding: 140px 0;
+      background: var(--dark-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-wrapper {
+      position: relative;
+      background: linear-gradient(135deg, #041f19, #072e25, #04201a);
+      border-radius: 32px;
+      padding: 80px 60px;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid rgba(9, 121, 105, 0.2);
+    }
+
+    .cta-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.2;
+    }
+
+    .cta-glow-1 {
+      background: var(--accent);
+      top: -40%;
+      right: -10%;
+    }
+
+    .cta-glow-2 {
+      background: var(--cyan);
+      bottom: -40%;
+      left: -10%;
+    }
+
+    .cta-3d-logo {
+      position: absolute;
+      right: -8%;
+      bottom: -15%;
+      width: 300px;
+      opacity: 0.08;
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .cta-description {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: var(--white);
+      padding: 18px 44px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all 0.3s var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(9, 121, 105, 0.4);
+    }
+
+    .btn-cta .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .btn-cta:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* ==================== お問い合わせフォーム ==================== */
+    #contact {
+      padding: 140px 0;
+      background: var(--dark-bg);
+      position: relative;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .contact-info .section-subtitle {
+      margin-bottom: 40px;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-channel:hover {
+      border-color: rgba(9, 121, 105, 0.3);
+    }
+
+    .contact-channel-link {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--transition);
+    }
+
+    .contact-channel-link:hover {
+      border-color: rgba(9, 121, 105, 0.5);
+      background: rgba(9, 121, 105, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .contact-channel-cta {
+      margin-left: auto;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cyan);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .contact-channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(9, 121, 105, 0.2), rgba(101, 198, 183, 0.05));
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .contact-channel-text h4 {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .contact-channel-text p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* フォーム */
+    .contact-form-wrapper {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 24px;
+      padding: 44px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .form-group label .required {
+      color: #ea4b71;
+      margin-left: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(9, 121, 105, 0.15);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-group select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238a8a9a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: var(--dark-surface);
+      color: var(--text-primary);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--transition);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(9, 121, 105, 0.4);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .form-label-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 8px;
+    }
+
+    /* チェックボックスグループ */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+      font-family: var(--font-body);
+    }
+
+    .checkbox-label:hover {
+      color: var(--text-primary);
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      display: none;
+    }
+
+    .checkbox-custom {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--dark-border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: 2px solid white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg) translateY(-1px);
+      display: block;
+    }
+
+    /* 予算入力フィールド */
+    .budget-input-wrapper {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .budget-input-wrapper:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(9, 121, 105, 0.15);
+    }
+
+    .budget-prefix {
+      padding: 14px 10px 14px 18px;
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .budget-input-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none !important;
+      padding: 14px 18px 14px 4px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      outline: none;
+      box-shadow: none !important;
+    }
+
+    .budget-input-wrapper input::-webkit-inner-spin-button,
+    .budget-input-wrapper input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+
+    .budget-input-wrapper.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .budget-undecided {
+      margin-top: 10px;
+    }
+
+    /* ==================== フッター ==================== */
+    footer {
+      padding: 60px 0;
+      background: var(--dark-surface);
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-logo:hover {
+      opacity: 0.75;
+    }
+
+    .footer-logo .logo-mark {
+      width: 28px;
+      height: 28px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== マウスフォロワーグロー ==================== */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(9, 121, 105, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .cursor-glow.active {
+      opacity: 1;
+    }
+
+    /* ==================== レスポンシブ ==================== */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-layout {
+        gap: 60px;
+      }
+
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bento-large {
+        grid-column: span 2;
+      }
+
+      .hero-layout {
+        gap: 40px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* ナビゲーション */
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(5, 5, 8, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: right 0.4s var(--transition);
+      }
+
+      nav.open {
+        right: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 32px;
+        text-align: center;
+      }
+
+      nav a {
+        font-size: 1.2rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      /* Hero */
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 120px 24px 60px;
+        min-height: auto;
+      }
+
+      .hero-text {
+        text-align: center;
+        order: 2;
+      }
+
+      .hero-visual {
+        order: 1;
+      }
+
+      .hero-video-container {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+
+      .hero-description {
+        font-size: 1rem;
+        margin: 0 auto 32px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+
+      /* About */
+      #about {
+        padding: 100px 0;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-image-wrapper {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      /* Stats */
+      #stats {
+        padding: 100px 0;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .bento-large {
+        grid-column: span 2;
+      }
+
+      .bento-card {
+        padding: 28px 20px;
+      }
+
+      .bento-large .counter {
+        font-size: clamp(3rem, 10vw, 4.5rem);
+      }
+
+      /* 料金比較 */
+      .pricing-cards {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 480px;
+      }
+
+      .pricing-vs {
+        padding: 0;
+      }
+
+      .pricing-vs span {
+        width: 100%;
+        text-align: center;
+      }
+
+      .pricing-card-axio {
+        transform: none;
+      }
+
+      .pricing-guarantees {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .marquee-wrapper::before,
+      .marquee-wrapper::after {
+        width: 40px;
+      }
+
+      /* Services */
+      #services {
+        padding: 100px 0;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Work */
+      #work {
+        padding: 100px 0;
+      }
+
+      .work-case-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .work-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .ba-slider {
+        aspect-ratio: 4 / 3;
+      }
+
+      /* CTA */
+      #cta {
+        padding: 100px 0;
+      }
+
+      /* Contact */
+      #contact {
+        padding: 100px 0;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .contact-form-wrapper {
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-wrapper {
+        padding: 60px 28px;
+        border-radius: 24px;
+      }
+
+      .cta-3d-logo {
+        display: none;
+      }
+
+      /* 斜めセクション: モバイルでは無効化 */
+      .angled-section::before {
+        height: 30px;
+        top: -30px;
+      }
+
+      /* フッター */
+      .footer-inner {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+
+      /* マウスフォロワーはモバイルで非表示 */
+      .cursor-glow {
+        display: none;
+      }
+
+      /* ワークフロー自動化セクション */
+      .workflow-showcase {
+        margin-top: 60px;
+      }
+
+      .workflow-more-card {
+        padding: 40px 24px;
+      }
+
+      .workflow-more-number {
+        font-size: clamp(2.5rem, 15vw, 4rem);
+      }
+
+      /* Calendlyリンクカード - モバイルで折り返し対応 */
+      .contact-channel-link {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+
+      .contact-channel-cta {
+        margin-left: 60px;
+        font-size: 0.85rem;
+      }
+
+      /* フォーム */
+      .checkbox-group {
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .budget-input-wrapper {
+        width: 100%;
+      }
+
+      /* AXIOカードのscale修正（モバイル） */
+      .pricing-card-axio.visible {
+        transform: none !important;
+      }
+
+      /* フッター */
+      .footer-logo {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-large {
+        grid-column: span 1;
+      }
+
+      /* 480px以下の追加対応 */
+      .contact-form-wrapper {
+        padding: 24px 16px;
+      }
+
+      .workflow-more-card {
+        padding: 32px 16px;
+        border-radius: 20px;
+      }
+
+      .workflow-more-examples {
+        gap: 8px;
+      }
+
+      .workflow-more-tag {
+        font-size: 0.78rem;
+        padding: 6px 14px;
+      }
+
+      .contact-channel {
+        padding: 16px;
+      }
+
+      .contact-channels {
+        gap: 10px;
+      }
+
+      .pricing-card {
+        padding: 32px 20px;
+      }
+
+      .section-title {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+      }
+    }
+
+    /* ==================== Automationセクション強化アニメーション ==================== */
+    @keyframes flowArrow {
+      0%, 100% { opacity: 0.4; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(4px); }
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-140px) translateX(25px) scale(0.3); opacity: 0; }
+    }
+
+    @keyframes impactGlow {
+      0%, 100% { text-shadow: 0 0 20px rgba(9, 121, 105, 0.3); }
+      50% { text-shadow: 0 0 40px rgba(101, 198, 183, 0.5); }
+    }
+
+    /* delay-6〜10 を追加 */
+    .delay-6  { transition-delay: 0.6s; }
+    .delay-7  { transition-delay: 0.7s; }
+    .delay-8  { transition-delay: 0.8s; }
+    .delay-9  { transition-delay: 0.9s; }
+    .delay-10 { transition-delay: 1.0s; }
+
+    /* フローアロー強化 */
+    .workflow-arrow {
+      animation: flowArrow 2s ease-in-out infinite;
+    }
+
+    /* カードホバー強化 */
+    .workflow-card:hover {
+      transform: translateY(-6px) scale(1.01) !important;
+      box-shadow: 0 20px 60px rgba(9, 121, 105, 0.2),
+                  0 0 0 1px rgba(9, 121, 105, 0.3);
+      border-color: rgba(9, 121, 105, 0.35) !important;
+    }
+
+    /* Impact numberグロー */
+    .workflow-impact-number {
+      animation: impactGlow 3s ease-in-out infinite;
+    }
+
+    /* パーティクルコンテナ */
+    .workflow-showcase {
+      position: relative;
+    }
+
+    .automation-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .workflow-showcase > *:not(.automation-particles) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .automation-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: floatParticle linear infinite;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- マウスフォロワーグロー -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ==================== ヘッダー ==================== -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="#hero" class="logo">
+        <img src="axio-3d-logo.png" alt="AXIO" class="logo-mark" style="mix-blend-mode: lighten;">
+        AXIO
+      </a>
+      <nav id="nav">
+        <ul>
+          <li><a href="#about" onclick="closeNav()">About</a></li>
+          <li><a href="#stats" onclick="closeNav()">Results</a></li>
+          <li><a href="#services" onclick="closeNav()">Services</a></li>
+          <li><a href="#work" onclick="closeNav()">Work</a></li>
+          <li><a href="#contact" class="nav-cta" onclick="closeNav()">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== Heroセクション ==================== -->
+    <section id="hero">
+      <!-- 背景エフェクト -->
+      <div class="hero-grid" data-parallax="0.15"></div>
+      <canvas id="particleCanvas"></canvas>
+      <div class="glow-orb glow-orb-1" data-parallax="0.3"></div>
+      <div class="glow-orb glow-orb-2" data-parallax="0.2"></div>
+      <div class="glow-orb glow-orb-3" data-parallax="0.25"></div>
+
+      <!-- 2カラムレイアウト -->
+      <div class="hero-layout">
+        <div class="hero-text">
+          <div class="hero-badge fade-up">AI Automation Expert</div>
+          <h1 class="hero-title fade-up delay-1">
+            Automate Your<br>
+            <span class="gradient-text">Business</span> with AI
+          </h1>
+          <p class="hero-description fade-up delay-2">
+            AIとワークフロー自動化で、あなたのビジネスの「めんどくさい」をゼロに。<br>
+            Web制作から業務自動化まで、ワンストップで実現します。
+          </p>
+          <div class="hero-buttons fade-up delay-3">
+            <a href="#contact" class="btn-primary">
+              無料相談する
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn-secondary">
+              サービスを見る
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up delay-2">
+          <div class="hero-video-container">
+            <!-- 動画ファイルが用意できたら下のvideoタグのコメントを外してplaceholderを削除 -->
+            <!-- <video autoplay muted loop playsinline>
+              <source src="hero-video.mp4" type="video/mp4">
+            </video> -->
+            <div class="hero-video-placeholder">
+              <span class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </span>
+              <span class="placeholder-text">動画をここに配置</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 区切り線 -->
+    <div class="section-divider"></div>
+
+    <!-- ==================== Aboutセクション ==================== -->
+    <section id="about">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-image-wrapper slide-in-left">
+            <img
+              src="profile.png"
+              alt="AXIO プロフィール写真"
+              class="about-image"
+            >
+          </div>
+          <div class="about-text">
+            <span class="section-label slide-in-right">About</span>
+            <h2 class="section-title slide-in-right delay-1">テクノロジーで、<br>ビジネスをもっとシンプルに。</h2>
+            <p class="section-subtitle slide-in-right delay-2">
+              AI × 自動化の力で、あなたのビジネスを加速させます。
+            </p>
+            <p class="about-description slide-in-right delay-3">
+              飲食店、美容サロン、クリニック、小売店などのローカルビジネスから、インフルエンサー・コンテンツクリエイターまで。
+              日々の業務で感じる「もっと楽にできないかな」を、AIとワークフロー自動化で解決します。
+              Webサイト制作からn8nを活用した業務フロー構築、そして継続的なサポートまで、
+              ビジネスの成長を一気通貫でサポートします。
+            </p>
+            <div class="about-stats slide-in-right delay-4">
+              <div class="stat-item">
+                <div class="stat-number">Web</div>
+                <div class="stat-label">サイト制作</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">AI</div>
+                <div class="stat-label">オートメーション</div>
+              </div>
+              <div class="stat-item n8n-stat-item">
+                <div class="stat-number" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                  <svg width="32" height="22" viewBox="0 0 80 28" fill="none" style="flex-shrink: 0;">
+                    <circle cx="8" cy="14" r="4" stroke="#EA4B71" stroke-width="2.5" fill="none"/>
+                    <circle cx="22" cy="14" r="4" stroke="#EA4B71" stroke-width="2.5" fill="none"/>
+                    <line x1="12" y1="14" x2="18" y2="14" stroke="#EA4B71" stroke-width="2.5"/>
+                    <circle cx="36" cy="8" r="4" stroke="#EA4B71" stroke-width="2.5" fill="#EA4B71"/>
+                    <circle cx="36" cy="20" r="4" stroke="#EA4B71" stroke-width="2.5" fill="none"/>
+                    <line x1="26" y1="14" x2="32" y2="8" stroke="#EA4B71" stroke-width="2.5"/>
+                    <line x1="26" y1="14" x2="32" y2="20" stroke="#EA4B71" stroke-width="2.5"/>
+                    <circle cx="50" cy="14" r="4" stroke="#EA4B71" stroke-width="2.5" fill="none"/>
+                    <line x1="40" y1="8" x2="46" y2="14" stroke="#EA4B71" stroke-width="2.5"/>
+                    <line x1="40" y1="20" x2="46" y2="14" stroke="#EA4B71" stroke-width="2.5"/>
+                  </svg>
+                  <span style="-webkit-text-fill-color: var(--text-primary); font-size: 2rem; font-weight: 800;">n8n</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+                    <circle cx="12" cy="12" r="11" fill="var(--accent)"/>
+                    <path d="M7 12.5l3 3 7-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="stat-label">認定クリエイター</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区切り線 -->
+    <div class="section-divider"></div>
+
+    <!-- ==================== Stats Bento Grid セクション ==================== -->
+    <section id="stats" class="angled-section">
+      <div class="container">
+        <div class="stats-header">
+          <span class="section-label fade-up">Results</span>
+          <h2 class="section-title fade-up delay-1">数字が証明する、<br>自動化の効果。</h2>
+          <p class="section-subtitle fade-up delay-2">
+            AIオートメーションがもたらす、目に見える成果。
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- 上段: 大きなカード(2列分) + 小さなカード(1列) -->
+          <div class="bento-card bento-large zoom-in">
+            <div class="bento-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <span class="counter" data-target="85" data-suffix="%">0%</span>
+            <span class="bento-label">作業時間削減率</span>
+          </div>
+
+          <div class="bento-card fade-up delay-1">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </div>
+            <span class="counter" data-target="30" data-suffix="+">0+</span>
+            <span class="bento-label">自動化ワークフロー構築数</span>
+          </div>
+
+          <!-- 下段: 小さなカード(1列) + 横長カード(2列分) -->
+          <div class="bento-card fade-up delay-2">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="counter" data-target="24" data-suffix="/7">0/7</span>
+            <span class="bento-label">ワークフロー稼働時間</span>
+          </div>
+
+          <div class="bento-card fade-up delay-3">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <span class="counter" data-target="50" data-suffix="h+">0h+</span>
+            <span class="bento-label">月間クライアント節約時間</span>
+          </div>
+
+          <div class="bento-card fade-up delay-4">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span class="counter" data-target="100" data-suffix="%">0%</span>
+            <span class="bento-label">クライアント継続率</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区切り線 -->
+    <div class="section-divider"></div>
+
+    <!-- ==================== Servicesセクション ==================== -->
+    <section id="services" class="angled-section angled-section-reverse">
+      <div class="container">
+        <div class="services-header">
+          <span class="section-label fade-up">Services</span>
+          <h2 class="section-title fade-up delay-1">提供サービス</h2>
+          <p class="section-subtitle fade-up delay-2">
+            ビジネスの課題に合わせた最適なソリューションを提供します。
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Webサイト制作 -->
+          <div class="service-card fade-up delay-1">
+            <div class="service-icon service-icon-web">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Webサイト制作</h3>
+            <p>
+              ローカルビジネスやインフルエンサー向けに、
+              集客に直結するプロフェッショナルなWebサイトを制作します。
+            </p>
+            <div class="service-features">
+              <div class="service-feature">レスポンシブデザイン</div>
+              <div class="service-feature">SEO最適化</div>
+              <div class="service-feature">高速表示・モバイル対応</div>
+              <div class="service-feature">予約・問い合わせフォーム連携</div>
+            </div>
+          </div>
+
+          <!-- ワークフロー自動化 -->
+          <div class="service-card fade-up delay-2">
+            <div class="service-icon service-icon-auto">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </div>
+            <h3>ワークフロー自動化</h3>
+            <p>
+              n8nとAIを活用して、手作業で行っている業務を自動化。
+              時間とコストを大幅に削減します。
+            </p>
+            <div class="service-features">
+              <div class="service-feature">SNS投稿の自動化</div>
+              <div class="service-feature">顧客対応の自動返信</div>
+              <div class="service-feature">売上・予約データの自動集計</div>
+              <div class="service-feature">AIによるコンテンツ生成</div>
+            </div>
+          </div>
+
+          <!-- 保守・運用サポート -->
+          <div class="service-card fade-up delay-3">
+            <div class="service-icon service-icon-support">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>保守・運用サポート</h3>
+            <p>
+              構築して終わりではなく、継続的なサポートで
+              ビジネスの成長をサポートし続けます。
+            </p>
+            <div class="service-features">
+              <div class="service-feature">月次バリューレポート</div>
+              <div class="service-feature">ワークフローの保守・改善</div>
+              <div class="service-feature">最新AI技術のアップデート対応</div>
+              <div class="service-feature">優先サポート</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 「めんどくさい」マーキー ==================== -->
+        <div class="pain-marquee-section fade-up">
+          <div class="pain-marquee-header">
+            <h3>毎日こんなこと、<span>めんどくさい</span>と思っていませんか？</h3>
+          </div>
+
+          <!-- マーキー行1 -->
+          <div class="marquee-wrapper marquee-row">
+            <div class="marquee-track">
+              <span class="pain-chip"><span class="pain-emoji">😩</span> 確定申告の準備</span>
+              <span class="pain-chip"><span class="pain-emoji">📄</span> 請求書を毎月手作業で作成</span>
+              <span class="pain-chip"><span class="pain-emoji">📱</span> SNSの毎日投稿</span>
+              <span class="pain-chip"><span class="pain-emoji">📧</span> 同じ内容のメールを何十通も送る</span>
+              <span class="pain-chip"><span class="pain-emoji">📊</span> Excelで売上を手動集計</span>
+              <span class="pain-chip"><span class="pain-emoji">🗓️</span> 予約の電話対応</span>
+              <span class="pain-chip"><span class="pain-emoji">💬</span> お客様からの同じ質問に何度も回答</span>
+              <span class="pain-chip"><span class="pain-emoji">📋</span> 在庫チェックと発注書の作成</span>
+              <span class="pain-chip"><span class="pain-emoji">🏷️</span> 商品情報のサイト更新</span>
+              <span class="pain-chip"><span class="pain-emoji">📝</span> アンケート結果の集計</span>
+              <!-- 複製（ループ用） -->
+              <span class="pain-chip"><span class="pain-emoji">😩</span> 確定申告の準備</span>
+              <span class="pain-chip"><span class="pain-emoji">📄</span> 請求書を毎月手作業で作成</span>
+              <span class="pain-chip"><span class="pain-emoji">📱</span> SNSの毎日投稿</span>
+              <span class="pain-chip"><span class="pain-emoji">📧</span> 同じ内容のメールを何十通も送る</span>
+              <span class="pain-chip"><span class="pain-emoji">📊</span> Excelで売上を手動集計</span>
+              <span class="pain-chip"><span class="pain-emoji">🗓️</span> 予約の電話対応</span>
+              <span class="pain-chip"><span class="pain-emoji">💬</span> お客様からの同じ質問に何度も回答</span>
+              <span class="pain-chip"><span class="pain-emoji">📋</span> 在庫チェックと発注書の作成</span>
+              <span class="pain-chip"><span class="pain-emoji">🏷️</span> 商品情報のサイト更新</span>
+              <span class="pain-chip"><span class="pain-emoji">📝</span> アンケート結果の集計</span>
+            </div>
+          </div>
+
+          <!-- マーキー行2（逆方向） -->
+          <div class="marquee-wrapper marquee-row marquee-row-reverse">
+            <div class="marquee-track">
+              <span class="pain-chip"><span class="pain-emoji">⭐</span> 口コミへの返信</span>
+              <span class="pain-chip"><span class="pain-emoji">📸</span> 写真のリサイズとアップロード</span>
+              <span class="pain-chip"><span class="pain-emoji">🧾</span> 経費の仕分けと入力</span>
+              <span class="pain-chip"><span class="pain-emoji">📅</span> シフト表の作成</span>
+              <span class="pain-chip"><span class="pain-emoji">🔔</span> リマインダーを手動で送る</span>
+              <span class="pain-chip"><span class="pain-emoji">📑</span> 契約書のPDF化と送付</span>
+              <span class="pain-chip"><span class="pain-emoji">👥</span> 顧客リストの整理と更新</span>
+              <span class="pain-chip"><span class="pain-emoji">💰</span> 入金確認と消込作業</span>
+              <span class="pain-chip"><span class="pain-emoji">🎯</span> 広告レポートの作成</span>
+              <span class="pain-chip"><span class="pain-emoji">📲</span> LINE・DMの返信対応</span>
+              <!-- 複製（ループ用） -->
+              <span class="pain-chip"><span class="pain-emoji">⭐</span> 口コミへの返信</span>
+              <span class="pain-chip"><span class="pain-emoji">📸</span> 写真のリサイズとアップロード</span>
+              <span class="pain-chip"><span class="pain-emoji">🧾</span> 経費の仕分けと入力</span>
+              <span class="pain-chip"><span class="pain-emoji">📅</span> シフト表の作成</span>
+              <span class="pain-chip"><span class="pain-emoji">🔔</span> リマインダーを手動で送る</span>
+              <span class="pain-chip"><span class="pain-emoji">📑</span> 契約書のPDF化と送付</span>
+              <span class="pain-chip"><span class="pain-emoji">👥</span> 顧客リストの整理と更新</span>
+              <span class="pain-chip"><span class="pain-emoji">💰</span> 入金確認と消込作業</span>
+              <span class="pain-chip"><span class="pain-emoji">🎯</span> 広告レポートの作成</span>
+              <span class="pain-chip"><span class="pain-emoji">📲</span> LINE・DMの返信対応</span>
+            </div>
+          </div>
+
+          <!-- 「全て自動化できます。」 -->
+          <div class="automation-statement zoom-in">
+            <p class="automation-statement-text">
+              これ、<span class="highlight">全て自動化できます。</span>
+            </p>
+            <p class="automation-statement-sub">
+              しかも、一度仕組みを作れば24時間365日、あなたの代わりに働き続けます。
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== 料金比較 ==================== -->
+        <div class="pricing-comparison fade-up">
+          <div class="pricing-comparison-header">
+            <span class="section-label">Pricing</span>
+            <h2 class="section-title">Webサイト制作、<br>こんなに違います。</h2>
+            <p class="section-subtitle" style="margin: 0 auto;">一般的なWeb制作会社との比較。同じクオリティを、もっと身近な価格で。</p>
+          </div>
+
+          <div class="pricing-cards">
+            <!-- 一般的なWeb制作会社 -->
+            <div class="pricing-card pricing-card-other">
+              <span class="pricing-card-label">一般的なWeb制作会社</span>
+              <h4>従来の制作プラン</h4>
+              <div class="pricing-price">
+                <p class="price-label">制作費用の相場</p>
+                <p class="price-amount">50〜150<span class="price-unit">万円</span></p>
+                <p class="price-note">+ 月額管理費 1〜3万円</p>
+              </div>
+              <div class="pricing-features">
+                <div class="pricing-feature">
+                  <span class="neutral"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                  納品まで1〜3ヶ月
+                </div>
+                <div class="pricing-feature">
+                  <span class="neutral"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                  修正のたびに追加費用
+                </div>
+                <div class="pricing-feature">
+                  <span class="cross"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  ワークフロー自動化なし
+                </div>
+                <div class="pricing-feature">
+                  <span class="cross"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  AI活用の提案なし
+                </div>
+              </div>
+            </div>
+
+            <!-- VS -->
+            <div class="pricing-vs">
+              <span>VS</span>
+            </div>
+
+            <!-- AXIO -->
+            <div class="pricing-card pricing-card-axio">
+              <span class="pricing-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                RECOMMENDED
+              </span>
+              <span class="pricing-card-label">AXIOの場合</span>
+              <h4>AI × 自動化プラン</h4>
+              <div class="pricing-price">
+                <p class="price-label">Web制作費用</p>
+                <p class="price-amount" style="font-size: 3.5rem;">0<span class="price-unit">万円</span></p>
+                <p class="price-note" style="color: var(--cyan); font-size: 0.82rem; font-weight: 500;">※ ワークフロー自動化プランをご契約の方限定</p>
+                <p class="price-note" style="margin-top: 8px;">保守プランは月額5,000円〜</p>
+              </div>
+              <div class="pricing-features">
+                <div class="pricing-feature">
+                  <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  最短2週間で納品
+                </div>
+                <div class="pricing-feature">
+                  <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  公開後の修正サポート込み
+                </div>
+                <div class="pricing-feature">
+                  <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  業務自動化ワークフロー付き
+                </div>
+                <div class="pricing-feature">
+                  <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  AIを活用した集客・運用提案
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 保証 -->
+          <div class="pricing-guarantees fade-up delay-3">
+            <div class="pricing-guarantee">
+              <span class="guarantee-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              納品後30日間の無料修正保証
+            </div>
+            <div class="pricing-guarantee">
+              <span class="guarantee-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              満足いただけなければ全額返金
+            </div>
+            <div class="pricing-guarantee">
+              <span class="guarantee-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              初回相談は完全無料
+            </div>
+          </div>
+
+          <div class="pricing-cta fade-up delay-4">
+            <p>詳しい料金・プランについてはお気軽にお問い合わせください。</p>
+            <a href="#contact" class="btn-primary">
+              無料で相談する
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区切り線 -->
+    <div class="section-divider"></div>
+
+    <!-- ==================== Workセクション（ビフォーアフター） ==================== -->
+    <section id="work">
+      <div class="container">
+        <div class="work-header">
+          <span class="section-label fade-up">Work</span>
+          <h2 class="section-title fade-up delay-1">制作実績</h2>
+          <p class="section-subtitle fade-up delay-2">
+            実際のクライアントワーク。ドラッグしてビフォー・アフターを比較できます。
+          </p>
+        </div>
+
+        <div class="work-case zoom-in delay-3">
+          <div class="work-case-header">
+            <div class="work-case-info">
+              <h3>JDRS - 一般社団法人 日本災害救助支援機構</h3>
+              <p>BCP研修・防災コンサルティング事業のWebサイトリニューアル</p>
+            </div>
+            <span class="work-case-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Web Redesign
+            </span>
+          </div>
+
+          <!-- ビフォーアフタースライダー -->
+          <div class="ba-slider" id="baSlider">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=960&h=600&fit=crop" alt="JDRS リニューアル前" class="ba-before" id="baBefore">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=960&h=600&fit=crop" alt="JDRS リニューアル後" class="ba-after">
+            <div class="ba-handle" id="baHandle">
+              <div class="ba-handle-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
+              </div>
+            </div>
+            <span class="ba-label ba-label-before">Before</span>
+            <span class="ba-label ba-label-after">After</span>
+          </div>
+
+          <div class="work-details fade-up delay-4">
+            <div class="work-detail">
+              <div class="work-detail-label">Client</div>
+              <div class="work-detail-value">JDRS（一般社団法人）</div>
+            </div>
+            <div class="work-detail">
+              <div class="work-detail-label">Type</div>
+              <div class="work-detail-value">フルサイトリデザイン</div>
+            </div>
+            <div class="work-detail">
+              <div class="work-detail-label">Tech</div>
+              <div class="work-detail-value">HTML / CSS / JavaScript</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ワークフロー自動化事例 -->
+        <div class="workflow-showcase">
+          <div class="automation-particles" aria-hidden="true"></div>
+          <div class="workflow-showcase-header">
+            <span class="section-label fade-up">Automation</span>
+            <h2 class="section-title fade-up delay-1">ワークフロー自動化で<br>こんなことが実現できます</h2>
+            <p class="section-subtitle fade-up delay-2" style="margin: 0 auto;">
+              n8n × AI で、手作業をゼロに。実際に構築可能な自動化の一例です。
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <!-- 事例1: SNS自動投稿 -->
+            <div class="workflow-card fade-up delay-1">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </div>
+                <div>
+                  <h4>SNSマルチ自動投稿</h4>
+                  <span class="workflow-tag">飲食店・小売向け</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">-20h</span>
+                <span class="workflow-impact-text">月間の投稿作業時間を削減</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleスプレッドシート</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (文章生成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Instagram / X / TikTok</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>スプレッドシートに画像とキーワードを入れるだけ。AIがキャプションとハッシュタグを生成し、<strong>3つのSNSに同時投稿</strong></p>
+              </div>
+            </div>
+
+            <!-- 事例2: 顧客対応・予約自動化 -->
+            <div class="workflow-card fade-up delay-2">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                </div>
+                <div>
+                  <h4>問い合わせ → 予約 完全自動化</h4>
+                  <span class="workflow-tag">サロン・クリニック向け</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">+40%</span>
+                <span class="workflow-impact-text">予約率の向上を実現</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Webhook (フォーム)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (返信生成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Google Calendar</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Gmail</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>問い合わせを受信 → AIが最適な返信を生成 → カレンダーに自動予約 → 確認メール送信。<strong>24時間365日対応</strong></p>
+              </div>
+            </div>
+
+            <!-- 事例3: 売上レポート自動生成 -->
+            <div class="workflow-card fade-up delay-3">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                </div>
+                <div>
+                  <h4>売上レポート × AI分析</h4>
+                  <span class="workflow-tag">全業種対応</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">-5h</span>
+                <span class="workflow-impact-text">毎週の手動集計作業がゼロに</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleスプレッドシート</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">n8n集計処理</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (分析)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Slack / Gmail</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>売上データを自動集計し、AIが<strong>傾向分析と改善提案</strong>付きレポートを毎週Slack・メールに<strong>自動配信</strong></p>
+              </div>
+            </div>
+
+            <!-- 事例4: AIコンテンツ生成パイプライン -->
+            <div class="workflow-card fade-up delay-4">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div>
+                  <h4>AIコンテンツ生成パイプライン</h4>
+                  <span class="workflow-tag">インフルエンサー向け</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">-70%</span>
+                <span class="workflow-impact-text">コンテンツ制作時間を短縮</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleフォーム</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (台本生成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Notion (保存)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Slack通知</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>テーマを入力するだけで、AIが<strong>台本・キャプション・ハッシュタグを一括生成</strong>。Notionに自動保存されてすぐ使える</p>
+              </div>
+            </div>
+
+            <!-- 事例5: メール自動フォローアップ -->
+            <div class="workflow-card fade-up delay-1">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <h4>自動フォローアップメール</h4>
+                  <span class="workflow-tag">全業種対応</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">×2</span>
+                <span class="workflow-impact-text">メール返信率が2倍に向上</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleスプレッドシート</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (パーソナライズ)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Gmail (自動送信)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">スプレッドシート (結果記録)</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>顧客リストから<strong>AIが一人ひとりに合った文面を生成</strong>。商談後・来店後のフォローを完全自動化</p>
+              </div>
+            </div>
+
+            <!-- 事例6: 口コミ自動監視・返信 -->
+            <div class="workflow-card fade-up delay-2">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                </div>
+                <div>
+                  <h4>口コミ自動監視 × AI返信</h4>
+                  <span class="workflow-tag">全業種対応</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">即対応</span>
+                <span class="workflow-impact-text">ネガティブレビューを即検知</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">HTTP Request (口コミ取得)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (感情分析)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (返信案生成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Slack通知</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>新しい口コミを<strong>自動収集してAIが感情分析</strong>。返信案を即生成してSlackに通知。<strong>対応スピードが劇的に向上</strong></p>
+              </div>
+            </div>
+
+            <!-- 事例7: SNSエンゲージメント分析 -->
+            <div class="workflow-card fade-up delay-3">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                  <h4>SNSエンゲージメント分析</h4>
+                  <span class="workflow-tag">インフルエンサー向け</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">+30%</span>
+                <span class="workflow-impact-text">エンゲージメント率の向上</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Instagram API</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">n8n (データ集計)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (分析・提案)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Notion / Gmail</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>投稿ごとのリーチ・保存数・フォロワー推移を自動取得。AIが<strong>最適な投稿時間と形式を提案</strong>する週次レポートを自動配信</p>
+              </div>
+            </div>
+
+            <!-- 事例8: 飲食店メニュー・在庫管理 -->
+            <div class="workflow-card fade-up delay-4">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                </div>
+                <div>
+                  <h4>在庫管理 × AI需要予測</h4>
+                  <span class="workflow-tag">飲食店向け</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">-40%</span>
+                <span class="workflow-impact-text">食品ロスの削減を実現</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleスプレッドシート</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (需要予測)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">n8n (発注書作成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Gmail (仕入先送信)</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>売上データからAIが<strong>需要を予測して発注書を自動作成</strong>。仕入先にメール送信まで完全自動。<strong>廃棄コストを大幅カット</strong></p>
+              </div>
+            </div>
+
+            <!-- 事例9: 請求書・経理自動化 -->
+            <div class="workflow-card fade-up delay-1">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div>
+                  <h4>請求書・見積書の自動生成</h4>
+                  <span class="workflow-tag">全業種対応</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">-90%</span>
+                <span class="workflow-impact-text">請求書作成の手間を削減</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleフォーム</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">n8n (PDF生成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Google Drive (保存)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Gmail (送付)</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>フォームに入力するだけで<strong>PDF請求書を自動生成</strong>。Google Driveに保存され、クライアントへの<strong>メール送付まで全自動</strong></p>
+              </div>
+            </div>
+
+            <!-- 事例10: 動画分析・企画自動化 -->
+            <div class="workflow-card fade-up delay-2">
+              <div class="workflow-card-header">
+                <div class="workflow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                </div>
+                <div>
+                  <h4>競合動画AI分析 → 企画提案</h4>
+                  <span class="workflow-tag">インフルエンサー向け</span>
+                </div>
+              </div>
+              <div class="workflow-impact">
+                <span class="workflow-impact-number">×3</span>
+                <span class="workflow-impact-text">企画アイデアの生産量が3倍に</span>
+              </div>
+              <div class="workflow-flow">
+                <span class="workflow-step">Googleフォーム (URL入力)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Gemini (動画分析)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">OpenAI (企画生成)</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Notion / Gmail</span>
+              </div>
+              <div class="workflow-result">
+                <span class="workflow-result-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <p>バズった動画のURLを入れるだけ。AIが<strong>撮影手法・構成・バズった理由を分析</strong>し、自分用の<strong>企画案を自動生成</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- もっとたくさん作れます -->
+          <div class="workflow-more fade-up">
+            <div class="workflow-more-card">
+              <p class="workflow-more-number" id="workflowCount">0+</p>
+              <h3 class="workflow-more-title">世界中でこれだけのワークフローが動いています</h3>
+              <p class="workflow-more-desc">
+                n8nのテンプレートライブラリには1,000以上のワークフローが公開されており、<br>
+                あなたのビジネスに合わせてカスタム設計します。
+              </p>
+              <div class="workflow-more-examples">
+                <span class="workflow-more-tag">シフト自動作成</span>
+                <span class="workflow-more-tag">顧客データ同期</span>
+                <span class="workflow-more-tag">契約書PDF自動送付</span>
+                <span class="workflow-more-tag">入金確認と消込</span>
+                <span class="workflow-more-tag">LINE自動返信</span>
+                <span class="workflow-more-tag">Googleフォーム連携</span>
+                <span class="workflow-more-tag">ECサイト在庫連動</span>
+                <span class="workflow-more-tag">採用管理自動化</span>
+              </div>
+              <a href="#contact" class="btn-primary">
+                あなたの業務も自動化できるか相談する
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区切り線 -->
+    <div class="section-divider"></div>
+
+    <!-- ==================== CTAセクション ==================== -->
+    <section id="cta">
+      <div class="container">
+        <div class="cta-wrapper zoom-in">
+          <div class="cta-glow cta-glow-1"></div>
+          <div class="cta-glow cta-glow-2"></div>
+          <img src="axio-3d-logo.png" alt="" class="cta-3d-logo" aria-hidden="true">
+          <div class="cta-content">
+            <h2 class="cta-title fade-up">まずは気軽に<br>ご相談ください</h2>
+            <p class="cta-description fade-up delay-1">
+              「こんなこと自動化できる？」「Webサイトを作りたい」<br>
+              どんな些細なことでも、お気軽にご連絡ください。
+            </p>
+            <a href="#contact" class="btn-cta fade-up delay-2">
+              無料で相談する
+              <span class="arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 区切り線 -->
+    <div class="section-divider"></div>
+
+    <!-- ==================== お問い合わせフォーム ==================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <span class="section-label fade-up">Contact</span>
+            <h2 class="section-title fade-up delay-1">お気軽に<br>ご相談ください</h2>
+            <p class="section-subtitle fade-up delay-2" style="margin-bottom: 40px;">
+              「こんなこと自動化できる？」「Webサイトを作りたい」<br>
+              どんな些細なことでも、まずはお話しましょう。
+            </p>
+
+            <div class="contact-channels fade-up delay-3">
+              <div class="contact-channel">
+                <div class="contact-channel-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="contact-channel-text">
+                  <h4>メール</h4>
+                  <p>24時間以内にご返信します</p>
+                </div>
+              </div>
+              <a href="https://calendly.com/app/scheduling/meeting_types/user/me" target="_blank" rel="noopener noreferrer" class="contact-channel contact-channel-link">
+                <div class="contact-channel-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                </div>
+                <div class="contact-channel-text">
+                  <h4>無料相談</h4>
+                  <p>30分のオンライン相談も可能です</p>
+                </div>
+                <span class="contact-channel-cta">予約する →</span>
+              </a>
+              <div class="contact-channel">
+                <div class="contact-channel-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="contact-channel-text">
+                  <h4>対応時間</h4>
+                  <p>平日 10:00 - 20:00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrapper fade-up delay-2">
+            <form class="contact-form" id="contactForm">
+              <!-- お名前・メールアドレス -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label>お名前<span class="required">*</span></label>
+                  <input type="text" name="name" placeholder="山田 太郎" required>
+                </div>
+                <div class="form-group">
+                  <label>メールアドレス<span class="required">*</span></label>
+                  <input type="email" name="email" placeholder="example@email.com" required>
+                </div>
+              </div>
+              <!-- 電話番号 -->
+              <div class="form-group">
+                <label>電話番号<span class="required">*</span></label>
+                <input type="tel" name="phone" placeholder="09012345678" required>
+              </div>
+              <!-- 会社名・店舗名 -->
+              <div class="form-group">
+                <label>会社名・店舗名 / インフルエンサー名</label>
+                <input type="text" name="company" placeholder="株式会社○○ / ○○サロン / @username">
+              </div>
+              <!-- どんなビジネスを運営されていますか -->
+              <div class="form-group">
+                <label>どんなビジネスを運営されていますか？</label>
+                <input type="text" name="business_type" placeholder="例：美容サロン、飲食店、個人コンサルタント">
+              </div>
+              <!-- ご相談内容 -->
+              <div class="form-group">
+                <label>ご相談内容<span class="required">*</span></label>
+                <select name="type" id="consultationType" required>
+                  <option value="" disabled selected>選択してください</option>
+                  <option value="web">Webサイト制作</option>
+                  <option value="web-redesign">Webサイトのリデザイン</option>
+                  <option value="automation">ワークフロー自動化</option>
+                  <option value="both">Web制作 + 自動化</option>
+                  <option value="support">保守・運用サポート</option>
+                  <option value="other">その他</option>
+                </select>
+              </div>
+              <!-- Webサイト目標（Web系選択時のみ表示） -->
+              <div class="form-group" id="websiteGoalsGroup" style="display:none;">
+                <label>Webサイトでどんなことをしたいですか？<span class="form-label-sub">（複数選択可）</span></label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="website_goals[]" value="appearance">
+                    <span class="checkbox-custom"></span>
+                    見栄えを良くしたい
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="website_goals[]" value="clients">
+                    <span class="checkbox-custom"></span>
+                    クライアントを増やすため
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="website_goals[]" value="booking">
+                    <span class="checkbox-custom"></span>
+                    アポイントメント・ブッキングを増やすため
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="website_goals[]" value="professional">
+                    <span class="checkbox-custom"></span>
+                    もっとプロフェッショナルに見せたい
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="website_goals[]" value="other">
+                    <span class="checkbox-custom"></span>
+                    その他
+                  </label>
+                </div>
+              </div>
+              <!-- 予算 -->
+              <div class="form-group">
+                <label>ご予算</label>
+                <div class="budget-input-wrapper" id="budgetWrapper">
+                  <span class="budget-prefix">¥</span>
+                  <input type="number" name="budget" id="budgetInput" placeholder="300,000" min="0" step="10000">
+                </div>
+                <label class="checkbox-label budget-undecided">
+                  <input type="checkbox" id="budgetUndecided">
+                  <span class="checkbox-custom"></span>
+                  相談してから決める
+                </label>
+              </div>
+              <!-- メッセージ -->
+              <div class="form-group">
+                <label>メッセージ<span class="required">*</span></label>
+                <textarea name="message" placeholder="ご相談内容の詳細をお聞かせください。&#10;例: 飲食店のWebサイトを作りたい、SNS投稿を自動化したい、など" required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">
+                送信する
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <p class="form-note">通常24時間以内にご返信いたします。お急ぎの場合はその旨お書き添えください。</p>
+              <div id="formMessage" style="display:none;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== フッター ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#hero" class="footer-logo">
+          <img src="axio-3d-logo.png" alt="AXIO" class="logo-mark" style="mix-blend-mode: lighten;">
+          AXIO
+        </a>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#stats">Results</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 AXIO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    /* ==================== ハンバーガーメニュー ==================== */
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('open');
+      document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+    });
+
+    function closeNav() {
+      hamburger.classList.remove('active');
+      nav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ==================== ヘッダースクロール時の背景変化 ==================== */
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ==================== スクロールアニメーション（IntersectionObserver） ==================== */
+    const animObserverOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -60px 0px'
+    };
+
+    const animObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          animObserver.unobserve(entry.target);
+        }
+      });
+    }, animObserverOptions);
+
+    /* アニメーション対象の全要素を監視 */
+    document.querySelectorAll('.fade-up, .slide-in-left, .slide-in-right, .zoom-in, .scale-in').forEach(el => {
+      animObserver.observe(el);
+    });
+
+    /* ==================== カウンターアニメーション ==================== */
+    function animateCounter(element) {
+      const target = parseInt(element.dataset.target);
+      const suffix = element.dataset.suffix || '';
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        /* easeOutQuart イージング */
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(eased * target);
+        element.textContent = current + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.counter[data-target]').forEach(el => {
+      counterObserver.observe(el);
+    });
+
+    /* ==================== パララックスエフェクト ==================== */
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      document.querySelectorAll('[data-parallax]').forEach(el => {
+        const speed = parseFloat(el.dataset.parallax);
+        el.style.transform = `translateY(${scrollY * speed}px)`;
+      });
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    /* ==================== カードのマウス追従グロー ==================== */
+    document.querySelectorAll('.service-card, .bento-card, .workflow-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mouse-x', x + '%');
+        card.style.setProperty('--mouse-y', y + '%');
+      });
+    });
+
+    /* ==================== ビフォーアフタースライダー ==================== */
+    const baSlider = document.getElementById('baSlider');
+    const baBefore = document.getElementById('baBefore');
+    const baHandle = document.getElementById('baHandle');
+    let isDragging = false;
+
+    function updateSlider(x) {
+      const rect = baSlider.getBoundingClientRect();
+      let pos = ((x - rect.left) / rect.width) * 100;
+      pos = Math.max(2, Math.min(98, pos));
+      baBefore.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+      baHandle.style.left = pos + '%';
+    }
+
+    baSlider.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      updateSlider(e.clientX);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      updateSlider(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => { isDragging = false; });
+
+    baSlider.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      updateSlider(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      updateSlider(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => { isDragging = false; });
+
+    /* ==================== スムーズスクロール（Safari対応） ==================== */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerHeight = 72;
+          const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    /* ==================== パーティクルアニメーション ==================== */
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.floor((canvas.width * canvas.height) / 15000);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 2 + 0.5,
+          speedX: (Math.random() - 0.5) * 0.3,
+          speedY: (Math.random() - 0.5) * 0.3,
+          opacity: Math.random() * 0.5 + 0.1,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.pulse += 0.02;
+
+        /* 画面外に出たら反対側から */
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        const currentOpacity = p.opacity * (0.5 + 0.5 * Math.sin(p.pulse));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(101, 198, 183, ${currentOpacity})`;
+        ctx.fill();
+      });
+
+      /* パーティクル間の線を描画（近い同士） */
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 120) {
+            const lineOpacity = (1 - dist / 120) * 0.15;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(9, 121, 105, ${lineOpacity})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+
+      animationId = requestAnimationFrame(animateParticles);
+    }
+
+    /* パーティクル初期化 */
+    resizeCanvas();
+    createParticles();
+    animateParticles();
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    /* Heroセクション外ではパーティクルを停止（パフォーマンス） */
+    const heroSection = document.getElementById('hero');
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!animationId) animateParticles();
+        } else {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      });
+    }, { threshold: 0 });
+    heroObserver.observe(heroSection);
+
+    /* ==================== マウスフォロワーグロー ==================== */
+    const cursorGlow = document.getElementById('cursorGlow');
+    let mouseX = 0, mouseY = 0;
+    let glowX = 0, glowY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorGlow.classList.add('active');
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursorGlow.classList.remove('active');
+    });
+
+    function updateCursorGlow() {
+      glowX += (mouseX - glowX) * 0.1;
+      glowY += (mouseY - glowY) * 0.1;
+      cursorGlow.style.left = glowX + 'px';
+      cursorGlow.style.top = glowY + 'px';
+      requestAnimationFrame(updateCursorGlow);
+    }
+    updateCursorGlow();
+
+    /* ==================== pricing-card 入場アニメーション ==================== */
+    const pricingCardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          pricingCardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.pricing-card-other, .pricing-card-axio').forEach(el => {
+      pricingCardObserver.observe(el);
+    });
+
+    /* ==================== pricing-feature staggerアニメーション ==================== */
+    const pricingFeatureObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          pricingFeatureObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.pricing-feature').forEach((el, index) => {
+      el.style.transitionDelay = `${0.3 + index * 0.07}s`;
+      pricingFeatureObserver.observe(el);
+    });
+
+    /* ==================== workflowカード数を動的に表示 + カウントアップ ==================== */
+    const workflowCountEl = document.getElementById('workflowCount');
+    if (workflowCountEl) {
+      /* n8nテンプレートライブラリの公開ワークフロー数 */
+      const totalCards = 1000;
+      workflowCountEl.textContent = '0+';
+
+      const workflowCountObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const duration = 1800;
+            const startTime = performance.now();
+            function update(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              workflowCountEl.textContent = Math.floor(eased * totalCards).toLocaleString() + '+';
+              if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+            workflowCountObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      workflowCountObserver.observe(workflowCountEl);
+    }
+
+    /* ==================== workflow-card staggerアニメーション ==================== */
+    document.querySelectorAll('.workflow-card').forEach((card, index) => {
+      card.style.transitionDelay = `${index * 0.07}s`;
+    });
+
+    /* ==================== Automationセクション背景パーティクル生成 ==================== */
+    const automationParticlesEl = document.querySelector('.automation-particles');
+    if (automationParticlesEl) {
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'automation-particle';
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.bottom = `${Math.random() * 70}%`;
+        const size = 2 + Math.random() * 3;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.animationDuration = `${7 + Math.random() * 9}s`;
+        p.style.animationDelay = `${Math.random() * 8}s`;
+        automationParticlesEl.appendChild(p);
+      }
+    }
+
+    /* ==================== workflow-impact-number カウントアップアニメーション ==================== */
+    function animateImpactNumber(el) {
+      const text = el.textContent.trim();
+      const match = text.match(/^([+\-])?([\d]+)(.*)$/);
+      if (!match) return;
+      const prefix = match[1] || '';
+      const target = parseInt(match[2]);
+      const suffix = match[3] || '';
+      const duration = 1600;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = prefix + Math.floor(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const impactObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateImpactNumber(entry.target);
+          impactObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.workflow-impact-number').forEach(el => {
+      impactObserver.observe(el);
+    });
+
+    /* ==================== workflow-more-card パララックス ==================== */
+    const workflowMoreCard = document.querySelector('.workflow-more-card');
+    let workflowTicking = false;
+    if (workflowMoreCard) {
+      window.addEventListener('scroll', () => {
+        if (!workflowTicking) {
+          requestAnimationFrame(() => {
+            const rect = workflowMoreCard.getBoundingClientRect();
+            const viewH = window.innerHeight;
+            if (rect.top < viewH && rect.bottom > 0) {
+              const progress = (viewH - rect.top) / (viewH + rect.height);
+              workflowMoreCard.style.transform = `translateY(${(progress - 0.5) * -18}px)`;
+            }
+            workflowTicking = false;
+          });
+          workflowTicking = true;
+        }
+      }, { passive: true });
+    }
+
+    /* ==================== ご相談内容選択による条件表示 ==================== */
+    const consultationTypeSelect = document.getElementById('consultationType');
+    const websiteGoalsGroup = document.getElementById('websiteGoalsGroup');
+
+    if (consultationTypeSelect && websiteGoalsGroup) {
+      consultationTypeSelect.addEventListener('change', function() {
+        const webValues = ['web', 'web-redesign', 'both'];
+        websiteGoalsGroup.style.display = webValues.includes(this.value) ? 'block' : 'none';
+      });
+    }
+
+    /* ==================== 予算「相談してから決める」チェック制御 ==================== */
+    const budgetUndecidedEl = document.getElementById('budgetUndecided');
+    const budgetInputEl = document.getElementById('budgetInput');
+    const budgetWrapperEl = document.getElementById('budgetWrapper');
+
+    if (budgetUndecidedEl && budgetInputEl && budgetWrapperEl) {
+      budgetUndecidedEl.addEventListener('change', function() {
+        if (this.checked) {
+          budgetInputEl.value = '';
+          budgetInputEl.disabled = true;
+          budgetWrapperEl.classList.add('disabled');
+        } else {
+          budgetInputEl.disabled = false;
+          budgetWrapperEl.classList.remove('disabled');
+        }
+      });
+    }
+
+    /* ==================== コンタクトフォーム n8n Webhook送信 ==================== */
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    /* n8nセットアップ後にURLを差し替える */
+    const N8N_WEBHOOK_URL = 'https://YOUR_N8N_INSTANCE/webhook/contact-form';
+
+    if (contactForm && formMessage) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const submitBtn = this.querySelector('.btn-submit');
+        const originalHTML = submitBtn.innerHTML;
+
+        /* 送信中状態 */
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '送信中...';
+        formMessage.style.display = 'none';
+
+        /* フォームデータの収集 */
+        const formData = new FormData(this);
+        const data = {};
+        formData.forEach((value, key) => {
+          if (key.endsWith('[]')) {
+            const cleanKey = key.slice(0, -2);
+            if (!data[cleanKey]) data[cleanKey] = [];
+            data[cleanKey].push(value);
+          } else {
+            data[key] = value;
+          }
+        });
+
+        /* 「相談してから決める」チェック時の処理 */
+        if (budgetUndecidedEl && budgetUndecidedEl.checked) {
+          data.budget = '相談してから決める';
+        }
+
+        try {
+          const response = await fetch(N8N_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+
+          if (response.ok) {
+            formMessage.style.cssText = 'display:block;padding:16px;background:rgba(9,121,105,0.12);border:1px solid rgba(9,121,105,0.3);border-radius:12px;color:#65C6B7;font-size:0.9rem;text-align:center;margin-top:8px;';
+            formMessage.textContent = 'お問い合わせを受け付けました。24時間以内にご返信いたします。';
+            contactForm.reset();
+            if (websiteGoalsGroup) websiteGoalsGroup.style.display = 'none';
+            if (budgetWrapperEl) budgetWrapperEl.classList.remove('disabled');
+          } else {
+            throw new Error('送信失敗');
+          }
+        } catch (err) {
+          formMessage.style.cssText = 'display:block;padding:16px;background:rgba(234,75,113,0.1);border:1px solid rgba(234,75,113,0.3);border-radius:12px;color:#ea4b71;font-size:0.9rem;text-align:center;margin-top:8px;';
+          formMessage.textContent = '送信に失敗しました。お手数ですが、しばらく経ってから再度お試しください。';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHTML;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
